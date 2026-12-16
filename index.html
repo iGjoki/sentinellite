@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelLite - Security Report</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--tx:#e2e8f0;--mut:#94a3b8;--acc:#38bdf8;--hi:#f87171;--med:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}
+h1{margin:0;color:var(--acc);font-size:30px}
+.sub{color:var(--mut);margin:4px 0 0}
+nav{max-width:1100px;margin:16px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px}
+nav a{padding:8px 14px;border-radius:999px;background:var(--card);color:var(--mut);text-decoration:none;font-size:14px;border:1px solid var(--line)}
+nav a.on{background:var(--acc);color:#0f172a;font-weight:600;border-color:var(--acc)}
+main{max-width:1100px;margin:auto;padding:20px}
+section{display:none}section.on{display:block}
+h2{margin:0 0 12px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--card);border-radius:10px;padding:16px;border:1px solid var(--line)}
+.num{font-size:40px;font-weight:700;color:var(--hi);line-height:1.1}
+.lab{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--acc)}
+.HIGH{color:var(--hi);font-weight:700}.MEDIUM{color:var(--med);font-weight:700}
+.wrap{overflow-x:auto}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.bar .n{width:90px;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.bar .t{flex:1;background:#0f172a;border-radius:6px;height:16px}
+.bar .t i{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.bar .v{width:24px;text-align:right}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px}
+.flow span{color:var(--acc)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.shots img{max-width:100%;border-radius:6px;display:block;margin:auto}
+figcaption{color:var(--mut);font-size:13px;margin-top:8px;text-align:center}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px}
+a.link{color:var(--acc)}
+</style></head><body>
+<header>
+ <h1>SentinelLite</h1>
+ <p class="sub">Mini SIEM with honeypot, detection rules and live dashboard. Report of one test run (December 2026).</p>
+</header>
+<nav id="nav">
+ <a href="#overview">Overview</a><a href="#attacks">Attacks</a><a href="#alerts">Alerts</a>
+ <a href="#rules">Rules</a><a href="#architecture">Architecture</a><a href="#screenshots">Screenshots</a>
+</nav>
+<main>
+
+<section id="overview">
+ <h2>Overview</h2>
+ <div class="grid">
+  <div class="card"><div class="num">12</div><div class="lab">Attack attempts recorded</div></div>
+  <div class="card"><div class="num">3</div><div class="lab">Alerts raised</div></div>
+  <div class="card"><div class="num">1</div><div class="lab">HIGH severity alert</div></div>
+  <div class="card"><div class="num">1</div><div class="lab">IP on the blocklist (127.0.0.1)</div></div>
+ </div>
+ <div class="card">
+  <p>SentinelLite uses a fake login service (honeypot) that never grants access. Every attempt is stored in SQLite, a rule engine turns attempts into alerts, and a Flask dashboard shows the results live. HIGH alerts are exported as a blocklist.</p>
+  <p class="note">The numbers on this page come from a simulated attack run on localhost with simulate.py. No real systems were attacked. Source code: <a class="link" href="https://github.com/iGjoki/sentinellite">github.com/iGjoki/sentinellite</a></p>
+ </div>
+</section>
+
+<section id="attacks">
+ <h2>Attacks</h2>
+ <div class="grid">
+  <div class="card"><h3>Top usernames tried</h3>
+   <div class="bar"><span class="n">user</span><span class="t"><i style="width:100%"></i></span><span class="v">3</span></div>
+   <div class="bar"><span class="n">test</span><span class="t"><i style="width:100%"></i></span><span class="v">3</span></div>
+   <div class="bar"><span class="n">postgres</span><span class="t"><i style="width:100%"></i></span><span class="v">3</span></div>
+   <div class="bar"><span class="n">root</span><span class="t"><i style="width:33%"></i></span><span class="v">1</span></div>
+   <div class="bar"><span class="n">oracle</span><span class="t"><i style="width:33%"></i></span><span class="v">1</span></div>
+  </div>
+  <div class="card"><h3>Top passwords tried</h3>
+   <div class="bar"><span class="n">qwerty</span><span class="t"><i style="width:100%"></i></span><span class="v">4</span></div>
+   <div class="bar"><span class="n">root</span><span class="t"><i style="width:75%"></i></span><span class="v">3</span></div>
+   <div class="bar"><span class="n">admin</span><span class="t"><i style="width:75%"></i></span><span class="v">3</span></div>
+   <div class="bar"><span class="n">password</span><span class="t"><i style="width:25%"></i></span><span class="v">1</span></div>
+   <div class="bar"><span class="n">123456</span><span class="t"><i style="width:25%"></i></span><span class="v">1</span></div>
+  </div>
+  <div class="card"><h3>Top attacker IPs</h3>
+   <div class="bar"><span class="n">127.0.0.1</span><span class="t"><i style="width:100%"></i></span><span class="v">12</span></div>
+   <p class="note">All 12 attempts came from the simulator on the local machine.</p>
+  </div>
+ </div>
+ <p class="note">The attackers in a real honeypot use the same kind of guesses: common usernames (root, admin, test) and weak passwords (123456, password, qwerty).</p>
+</section>
+
+<section id="alerts">
+ <h2>Alerts</h2>
+ <div class="card wrap"><table>
+  <tr><th>Severity</th><th>IP</th><th>Rule</th></tr>
+  <tr><td class="HIGH">HIGH</td><td>127.0.0.1</td><td>Brute force (5+ attempts in 60s)</td></tr>
+  <tr><td class="MEDIUM">MEDIUM</td><td>127.0.0.1</td><td>Credential stuffing (3+ usernames)</td></tr>
+  <tr><td class="MEDIUM">MEDIUM</td><td>127.0.0.1</td><td>Privileged account targeted</td></tr>
+ </table></div>
+ <p class="note">The same rule is raised only once per IP every 5 minutes, so the analyst is not flooded with duplicates.</p>
+</section>
+
+<section id="rules">
+ <h2>Detection rules</h2>
+ <div class="card wrap"><table>
+  <tr><th>Rule</th><th>Condition</th><th>Severity</th></tr>
+  <tr><td>Brute force</td><td>5 or more attempts from one IP within 60 seconds</td><td class="HIGH">HIGH</td></tr>
+  <tr><td>Credential stuffing</td><td>3 or more different usernames from one IP</td><td class="MEDIUM">MEDIUM</td></tr>
+  <tr><td>Privileged account targeted</td><td>root, admin, administrator, oracle, postgres or test attempted</td><td class="MEDIUM">MEDIUM</td></tr>
+ </table></div>
+</section>
+
+<section id="architecture">
+ <h2>Architecture</h2>
+ <div class="card">
+  <div class="flow">
+   <div>Attacker<br><span>simulate.py</span></div><span>&rarr;</span>
+   <div>Honeypot<br><span>port 2222</span></div><span>&rarr;</span>
+   <div>SQLite DB<br><span>sentinel.db</span></div><span>&rarr;</span>
+   <div>Detector<br><span>rules</span></div><span>&rarr;</span>
+   <div>Alerts<br><span>HIGH / MEDIUM</span></div><span>&rarr;</span>
+   <div>Dashboard + Blocklist<br><span>Flask</span></div>
+  </div>
+ </div>
+ <div class="card wrap" style="margin-top:14px"><table>
+  <tr><th>File</th><th>Purpose</th></tr>
+  <tr><td>honeypot.py</td><td>Fake login service. Logs every attempt, never grants access.</td></tr>
+  <tr><td>db.py</td><td>SQLite storage for events and alerts.</td></tr>
+  <tr><td>detector.py</td><td>Rule engine that creates alerts.</td></tr>
+  <tr><td>app.py</td><td>Flask dashboard, statistics API and blocklist.</td></tr>
+  <tr><td>simulate.py</td><td>Fake attacker for the demo (localhost only).</td></tr>
+ </table></div>
+ <p class="note">Built with Python, sockets, threading, SQLite, Flask and Chart.js. Ethics: localhost only, no real access granted, for education and defence.</p>
+</section>
+
+<section id="screenshots">
+ <h2>Screenshots</h2>
+ <div class="shots">
+  <figure><img src="screenshots/before.png" alt="Dashboard before the attack"><figcaption>Dashboard before the attack</figcaption></figure>
+  <figure><img src="screenshots/after.png" alt="Dashboard after the attack"><figcaption>Dashboard after the attack: 12 attempts, 3 alerts</figcaption></figure>
+  <figure><img src="screenshots/blocklist.png" alt="Generated blocklist"><figcaption>Generated blocklist (/blocklist.txt)</figcaption></figure>
+  <figure><img src="screenshots/honeypot.png" alt="Honeypot running"><figcaption>Honeypot listening on 127.0.0.1:2222</figcaption></figure>
+  <figure><img src="screenshots/github.png" alt="GitHub repository"><figcaption>Project repository on GitHub</figcaption></figure>
+ </div>
+</section>
+
+</main>
+<footer>SentinelLite &middot; School cybersecurity project &middot; by iGjoki</footer>
+<script>
+const tabs=[...document.querySelectorAll('section')].map(s=>s.id);
+function show(){
+ const h=(location.hash||'#overview').slice(1);
+ const id=tabs.includes(h)?h:'overview';
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+}
+addEventListener('hashchange',show);show();
+</script>
+</body></html>
